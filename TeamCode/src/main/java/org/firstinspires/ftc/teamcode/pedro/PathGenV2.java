@@ -48,7 +48,7 @@ public class PathGenV2 {
 
     private static boolean autoMode = true;
     private static Pose destination = null;
-    private static ArrayList<Zone> obstacles = new ArrayList<>();
+    private static ArrayList<ZoneEx> obstacles = new ArrayList<>();
     private static ArrayList<Point> scoreElements = new ArrayList<>();
 
     private static double timeUntilUpdate;
@@ -69,11 +69,11 @@ public class PathGenV2 {
         PathGenV2.destination = destination;
     }
 
-    public static ArrayList<Zone> getObstacles() {
+    public static ArrayList<ZoneEx> getObstacles() {
         return obstacles;
     }
 
-    public static void setObstacles(ArrayList<Zone> obstacles) {
+    public static void setObstacles(ArrayList<ZoneEx> obstacles) {
         PathGenV2.obstacles = obstacles;
     }
 
@@ -102,7 +102,7 @@ public class PathGenV2 {
 
     }
 
-    public static void update(ArrayList<Zone> obstacles){
+    public static void update(ArrayList<ZoneEx> obstacles){
         if (timeUntilUpdate >=1){
             timeUntilUpdate-= Timer.DTime();
             return;
@@ -119,7 +119,7 @@ public class PathGenV2 {
         if (currentState == State.IDLE) return;
         updateMovement(obstacles);
     }
-    public static void update(ArrayList<Zone> obstacles, boolean pause){
+    public static void update(ArrayList<ZoneEx> obstacles, boolean pause){
         if (!pause){
             update(obstacles);
         } else {
@@ -128,7 +128,7 @@ public class PathGenV2 {
         }
     }
 
-    private static void updateMovement(ArrayList<Zone> obstacles){
+    private static void updateMovement(ArrayList<ZoneEx> obstacles){
 
 
 
@@ -136,9 +136,9 @@ public class PathGenV2 {
                 .start(PedroPathingConverter.toPoint(getCurrentPose()));
         if (destination!= null && currentState!=State.MOVING_TO_SHOOT) notPathYet.end(PedroPathingConverter.toPoint(destination));
         else if (destination != null) notPathYet.end(PedroPathingConverter.toPoint(destination), HeadingPolicy.LOCKED);
-        for (Zone obstacle: MapSpecs.OBSTACLES) notPathYet.addObstacle(obstacle);
-        for (Zone obstacle: obstacles) notPathYet.addObstacle(obstacle);
-        for (Zone obstacle: PathGenV2.obstacles) notPathYet.addObstacle(obstacle);
+        for (ZoneEx obstacle: MapSpecs.OBSTACLES) notPathYet.addObstacle(obstacle.toZone());
+        for (ZoneEx obstacle: obstacles) notPathYet.addObstacle(obstacle);
+        for (ZoneEx obstacle: PathGenV2.obstacles) notPathYet.addObstacle(obstacle);
         if (currentState!=State.MOVING_TO_SHOOT) for (Point target: scoreElements) notPathYet.addTarget(target);
 
         if (autoMode) notPathYet.addObstacle(MapSpecs.OTHER_SIDE);
@@ -199,14 +199,14 @@ public class PathGenV2 {
     }
 
     public boolean atShootingArea(){
-        for (Zone z: MapSpecs.SHOOTING_ZONES) if (z.contains(PedroPathingConverter.toPoint(getCurrentPose()))) return true;
+        for (ZoneEx z: MapSpecs.SHOOTING_ZONES) if (z.contains(PedroPathingConverter.toPoint(getCurrentPose()))) return true;
         return false;
     }
     public static void goShoot(){
         double targetHeading;
         Pose nearestSpot = getCurrentPose();
         double closest = 1000;
-        for (Zone shootingSpot: MapSpecs.SHOOTING_ZONES){
+        for (ZoneEx shootingSpot: MapSpecs.SHOOTING_ZONES){
             if (shootingSpot.distanceTo(PedroPathingConverter.toPoint(getCurrentPose())) < closest){
                 closest = shootingSpot.distanceTo(PedroPathingConverter.toPoint(getCurrentPose()));
                 nearestSpot = new Pose(shootingSpot.getPosition().getX(), shootingSpot.getPosition().getY());

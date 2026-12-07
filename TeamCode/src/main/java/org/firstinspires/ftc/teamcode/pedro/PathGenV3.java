@@ -9,7 +9,6 @@ import com.skeletonarmy.marrow.weaver.PedroPathingConverter;
 import com.skeletonarmy.marrow.weaver.Weaver;
 import com.skeletonarmy.marrow.weaver.WeaverBuilder;
 import com.skeletonarmy.marrow.zones.Point;
-import com.skeletonarmy.marrow.zones.Zone;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -174,12 +173,12 @@ public class PathGenV3 {
     public static void updateMovement() {
         WeaverBuilder notPathYet = Weaver.builder();
         notPathYet = notPathYet.start(PedroPathingConverter.toPoint(getCurrentPose()));
-        for (Zone obstacle : MapSpecs.OBSTACLES)
-            notPathYet = notPathYet.addObstacle(obstacle);
+        for (ZoneEx obstacle : MapSpecs.OBSTACLES)
+            notPathYet = notPathYet.addObstacle(obstacle.toZone());
         if (autonMode)
-            notPathYet = notPathYet.addObstacle(MapSpecs.OTHER_SIDE).addObstacle(Competition.DISABLED_SIDE);
+            notPathYet = notPathYet.addObstacle(MapSpecs.OTHER_SIDE.toZone()).addObstacle(Competition.DISABLED_SIDE.toZone());
         if (currentState != State.FLOWER_COLLECTING1 && currentState != State.FLOWER_COLLECTING2)
-            for (Zone flower : MapSpecs.FLOWERS) notPathYet = notPathYet.addObstacle(flower);
+            for (ZoneEx flower : MapSpecs.FLOWERS) notPathYet = notPathYet.addObstacle(flower.toZone());
         if (currentState == State.MOVING_TO_SHOOT) {
             notPathYet = notPathYet.end(PedroPathingConverter.toPoint(destination), HeadingPolicy.LOCKED);
 
@@ -274,39 +273,9 @@ public class PathGenV3 {
         currentState = State.GO_TO_SPOT;
 
     }
-
-    enum TypeTing {
-        ADDITION,
-        SUBTRACTION,
-        NEITHER
-    }
-    public static void goToZone(Zone zone) {
-        Point robot = PedroPathingConverter.toPoint(getCurrentPose());
-        Point center = zone.getPosition(); // must be inside the zone
-
-        if (zone.contains(robot)) {
-            destination = new Pose(robot.getX(), robot.getY(), center.getHeadingRad());
-            return;
-        }
-
-        double x = center.getX();
-        double y = center.getY();
-
-        //Searches for closest ish point using binary search
-        // X search
-        for (double delta = 72; delta > 0.5; delta /= 2) {
-            // step toward the robot, at most delta, never past it
-            double step = Math.max(-delta, Math.min(delta, robot.getX() - x));
-            if (zone.contains(new Point(x + step, y))) x += step;
-        }
-
-        // Y search
-        for (double delta = 72; delta > 0.5; delta /= 2) {
-            double step = Math.max(-delta, Math.min(delta, robot.getY() - y));
-            if (zone.contains(new Point(x, y + step))) y += step;
-        }
-
-        destination = new Pose(x, y, center.getHeadingRad());
+    public static void goToZone(ZoneEx zone) {
+        Point dest = zone.getClosestPoint(PedroPathingConverter.toPoint(getCurrentPose()));
+        destination = new Pose(dest.getX(), dest.getY(), dest.getHeadingRad());
     }
 
 

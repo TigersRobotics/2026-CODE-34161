@@ -5,31 +5,34 @@ import com.skeletonarmy.marrow.zones.Point;
 import com.skeletonarmy.marrow.zones.PolygonZone;
 import com.skeletonarmy.marrow.zones.Zone;
 
+import org.firstinspires.ftc.teamcode.pedro.PolygonZoneEx;
+import org.firstinspires.ftc.teamcode.pedro.ZoneEx;
+
 public class MapSpecs {
     /// this is a class containing constants of the map, such as the hive entrance/april tag offset,
     /// and the locations of various POIs
 
-    public static final Zone[] OBSTACLES = {
+    public static final ZoneEx[] OBSTACLES = {
             // Walls
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(-24, 0 - Competition.STARTING_Y_INCHES),
                     new Point(168, 0 - Competition.STARTING_Y_INCHES),
                     new Point(168, -48 - Competition.STARTING_Y_INCHES),
                     new Point(-24, -48 - Competition.STARTING_Y_INCHES)
             ),
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(0, -24 - Competition.STARTING_Y_INCHES),
                     new Point(0, 168 - Competition.STARTING_Y_INCHES),
                     new Point(-48, 168 - Competition.STARTING_Y_INCHES),
                     new Point(-48, -24 - Competition.STARTING_Y_INCHES)
             ),
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(144, -24 - Competition.STARTING_Y_INCHES),
                     new Point(144, 168 - Competition.STARTING_Y_INCHES),
                     new Point(192, 168 - Competition.STARTING_Y_INCHES),
                     new Point(192, -24 - Competition.STARTING_Y_INCHES)
             ),
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(-24, 144 - Competition.STARTING_Y_INCHES),
                     new Point(168, 144 - Competition.STARTING_Y_INCHES),
                     new Point(168, 192 - Competition.STARTING_Y_INCHES),
@@ -37,15 +40,15 @@ public class MapSpecs {
             )
     };
 
-    public static final Zone[] HIVE_BOTTOMS = {
+    public static final ZoneEx[] HIVE_BOTTOMS = {
             // Hive Bottoms
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(52.8, 47 - Competition.STARTING_Y_INCHES),
                     new Point(90.7, 47 - Competition.STARTING_Y_INCHES),
                     new Point(90.7, 49 - Competition.STARTING_Y_INCHES),
                     new Point(52.8, 49 - Competition.STARTING_Y_INCHES)
             ),
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(52.8, 95 - Competition.STARTING_Y_INCHES),
                     new Point(90.7, 95 - Competition.STARTING_Y_INCHES),
                     new Point(90.7, 97 - Competition.STARTING_Y_INCHES),
@@ -53,30 +56,30 @@ public class MapSpecs {
             )
     };
 
-    public static final Zone[] FLOWERS = {
+    public static final ZoneEx[] FLOWERS = {
             // Left wall flower
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(0, 37.5 - Competition.STARTING_Y_INCHES),
                     new Point(5, 37.5 - Competition.STARTING_Y_INCHES),
                     new Point(5, 42.5 - Competition.STARTING_Y_INCHES),
                     new Point(0, 42.5 - Competition.STARTING_Y_INCHES)
             ),
             // Top wall flower
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(45.5, 139 - Competition.STARTING_Y_INCHES),
                     new Point(50.5, 139 - Competition.STARTING_Y_INCHES),
                     new Point(50.5, 144 - Competition.STARTING_Y_INCHES),
                     new Point(45.5, 144 - Competition.STARTING_Y_INCHES)
             ),
             // Right wall flower
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(139, 93.5 - Competition.STARTING_Y_INCHES),
                     new Point(144, 93.5 - Competition.STARTING_Y_INCHES),
                     new Point(144, 98.5 - Competition.STARTING_Y_INCHES),
                     new Point(139, 98.5 - Competition.STARTING_Y_INCHES)
             ),
             // Bottom wall flower
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(93.5, 0 - Competition.STARTING_Y_INCHES),
                     new Point(98.5, 0 - Competition.STARTING_Y_INCHES),
                     new Point(98.5, 5 - Competition.STARTING_Y_INCHES),
@@ -87,17 +90,17 @@ public class MapSpecs {
 
     public static final Pose PARKING = new Pose(36, 6);
 
-    public static final Zone PARKING_ZONE =
+    public static final ZoneEx PARKING_ZoneEx =
             // Bottom-left loading zone
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(24, 0 - Competition.STARTING_Y_INCHES),
                     new Point(48, 0 - Competition.STARTING_Y_INCHES),
                     new Point(48, 12 - Competition.STARTING_Y_INCHES),
                     new Point(24, 12 - Competition.STARTING_Y_INCHES)
             );
-    public static final Zone OPP_PARKING_ZONE =
+    public static final ZoneEx OPP_PARKING_ZoneEx =
             // Top-right loading zone
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(96, 132 - Competition.STARTING_Y_INCHES),
                     new Point(120, 132 - Competition.STARTING_Y_INCHES),
                     new Point(120, 144 - Competition.STARTING_Y_INCHES),
@@ -105,16 +108,16 @@ public class MapSpecs {
             );
 
 
-    public static final Zone[] GARDENS = {
+    public static final ZoneEx[] GARDENS = {
             // Bottom-right garden
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(139.2, 0 - Competition.STARTING_Y_INCHES),
                     new Point(144, 0 - Competition.STARTING_Y_INCHES),
                     new Point(144, 24 - Competition.STARTING_Y_INCHES),
                     new Point(139.2, 24 - Competition.STARTING_Y_INCHES)
             ),
             // Top-left garden
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(0, 120 - Competition.STARTING_Y_INCHES),
                     new Point(4.8, 120 - Competition.STARTING_Y_INCHES),
                     new Point(4.8, 144 - Competition.STARTING_Y_INCHES),
@@ -122,16 +125,16 @@ public class MapSpecs {
             )
     };
 
-    public static final Zone[] SHOOTING_ZONES = {
+    public static final ZoneEx[] SHOOTING_ZONES = {
             // Left shooting zone
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(0, 72 - Competition.STARTING_Y_INCHES),
                     new Point(40, 72 - Competition.STARTING_Y_INCHES),
                     new Point(40, 40 - Competition.STARTING_Y_INCHES),
                     new Point(0, 0 - Competition.STARTING_Y_INCHES)
             ),
             // Right shooting zone
-            new PolygonZone(
+            new PolygonZoneEx(
                     new Point(104, 72 - Competition.STARTING_Y_INCHES),
                     new Point(144, 72 - Competition.STARTING_Y_INCHES),
                     new Point(144, 0 - Competition.STARTING_Y_INCHES),
@@ -139,7 +142,7 @@ public class MapSpecs {
             )
     };
 
-    public static final Zone OTHER_SIDE = new PolygonZone(
+    public static final ZoneEx OTHER_SIDE = new PolygonZoneEx(
             new Point(144, 144 - Competition.STARTING_Y_INCHES),
             new Point(0, 144 - Competition.STARTING_Y_INCHES),
             new Point(0, 72 - Competition.STARTING_Y_INCHES),
