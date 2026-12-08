@@ -1,41 +1,40 @@
 This is the code for team 34161
 
 
-Quick Start:
+**Quick Start:**
 
 OpModes: These are the operation modes of the robot and can be named anything
 TeleOp means it is driven by a human player during the match
 Autonomous means it is an autonomous mode requiring no human input - It could still read inputs from the controller though
 Autonomous modes automatically turn off after 30 seconds unless disabled in the driver hub
 
-Creating OpModes: 
+**Creating OpModes:** \
 Create a Java file anywhere(within the teamcode folder), but we would recommend making it in the opmodes/auto folder
 To create an opmode your file must do 2 things:
 Extend either OpMode or LinearOpMode and override the methods
 And have @Autonomous or @TeleOp at the top to signify to the driver hub it exists
 
-The OpMode methods that you MUST override are:
-1. init
+The OpMode methods that you **MUST** override are:
+1. init\
 This is the method that runs one time when you initialize the robot. 
-2. loop
+2. loop\
 this method automatically loops whenever possible
 
 There are some methods that are optional to override:
-1. stop
+1. stop\
 This method runs when you stop the opmode - however if it takes longer than 2 seconds to run, it crashes
-2. initLoop
+2. initLoop\
 This method runs much like the loop one, but it only runs while the opmode is initialized and not running
 
 There is only one method you must override in LinearOpMode: 
 1. runOpMode
 
-This runs as soon as you initialize, and only one time. There are no other methods to override
-It is recommended to use a for loop.
+This runs as soon as you initialize, and only one time. There are no other methods to override.\
+It is recommended to use a while loop to keep it running.\
 LinearOpMode has some helpful methods/booleans including waitForStart(), opModeIsActive and sleep(read its documentation for mor info)
 
 
-
-Controllers
+**Controllers**
 
 Our team uses custom RobotControllers for the robot to make reading and coding easier
 There are some requirements that each controller should meet: 
@@ -52,7 +51,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class FlywheelController {
-    private static final DcMotorEx flywheelMotor;
+    private static DcMotorEx flywheelMotor;
 
     public static void init(HardwareMap hardwareMap) {
         flywheelMotor = hardwareMap.get(DcMotorEx.class, "flywheel"); ///Can use the name from the hardwareNames file too
@@ -71,7 +70,6 @@ public class FlywheelController {
     }
     public static void stop() { ///Stops the motor and sets motor to null
         flywheelMotor.setPower(0);
-        flywheelMotor.setVelocity(0);
         flywheelMotor = null; 
     }
 }
