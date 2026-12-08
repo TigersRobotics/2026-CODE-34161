@@ -13,7 +13,7 @@ TeleOp means it is driven by a human player during the match
 Autonomous means it is an autonomous mode requiring no human input - It could still read inputs from the controller though
 Autonomous modes automatically turn off after 30 seconds unless disabled in the driver hub
 
-### **Creating OpModes:** \
+### **Creating OpModes:** 
 Create a Java file anywhere(within the teamcode folder), but we would recommend making it in the opmodes/auto folder
 To create an opmode your file must do 2 things:
 Extend either OpMode or LinearOpMode and override the methods
