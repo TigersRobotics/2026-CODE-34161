@@ -5,21 +5,21 @@ Contains code from the public FTC SDK for the BIOBUZZ (2026-2027) competition, w
 This is the code for team 34161
 
 
-##**Quick Start:**
+## **Quick Start:**
 
-###**OpModes:** 
+### **OpModes:** 
 These are the operation modes of the robot and can be named anything
 TeleOp means it is driven by a human player during the match
 Autonomous means it is an autonomous mode requiring no human input - It could still read inputs from the controller though
 Autonomous modes automatically turn off after 30 seconds unless disabled in the driver hub
 
-###**Creating OpModes:** \
+### **Creating OpModes:** \
 Create a Java file anywhere(within the teamcode folder), but we would recommend making it in the opmodes/auto folder
 To create an opmode your file must do 2 things:
 Extend either OpMode or LinearOpMode and override the methods
 And have @Autonomous or @TeleOp at the top to signify to the driver hub it exists
 
-###**OpMode Vs LinearOpMode**
+### **OpMode Vs LinearOpMode**
 The OpMode methods that you **MUST** override are:
 1. init\
 This is the method that runs one time when you initialize the robot. 
@@ -39,9 +39,9 @@ This runs as soon as you initialize, and only one time. There are no other metho
 It is recommended to use a while loop to keep it running.\
 LinearOpMode has some helpful methods/booleans including waitForStart(), opModeIsActive and sleep(read its documentation for mor info)
 
-##**Controllers**
+## **Controllers**
 
-###**Requirements**
+### **Requirements**
 Our team uses custom RobotControllers for the robot to make reading and coding easier
 There are some requirements that each controller should meet: 
 1. Entire class being static
@@ -50,7 +50,7 @@ There are some requirements that each controller should meet:
 4. Stop function - Must stop all process, reset all motors and uninitialize everything
 It is recommended to make as many variables as possible private 
 
-##Example: 
+## Example: 
 ```java
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -84,7 +84,6 @@ Here, static methods are used to make sure the methods are accessible from any f
 Make sure to make the variables static too
 
 
-
-##Credits
-MarrowWeaver by SkeletonArmy - We modified and used some of their library 
+## Credits
+MarrowWeaver by SkeletonArmy - We modified and used some of their library\
 PedroPathing - Using PedroPathing for our autonomous
