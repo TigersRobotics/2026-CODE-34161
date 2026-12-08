@@ -1,7 +1,5 @@
-package org.firstinspires.ftc.teamcode.pedro;
+package org.firstinspires.ftc.teamcode.marrowweaverextended;
 
-import com.skeletonarmy.marrow.zones.CircleZone;
-import com.skeletonarmy.marrow.zones.CompositeZone;
 import com.skeletonarmy.marrow.zones.Point;
 import com.skeletonarmy.marrow.zones.PolygonZone;
 import com.skeletonarmy.marrow.zones.Zone;
@@ -42,10 +40,6 @@ public class PolygonZoneEx implements ZoneEx {
     public Point getPosition() {
         recalculateCentroid();
         return cachedCentroid;
-    }
-
-    public Point[] getCorners() {
-        return corners.clone();
     }
 
     @Override
@@ -158,8 +152,8 @@ public class PolygonZoneEx implements ZoneEx {
      */
     @Override
     public double distanceTo(ZoneEx zone) {
-        if (zone instanceof CircleZone) {
-            CircleZone other = (CircleZone) zone;
+        if (zone instanceof CircleZoneEx) {
+            CircleZoneEx other = (CircleZoneEx) zone;
             double polygonDistanceToCenter = this.distanceTo(other.getPosition());
             return Math.max(0, polygonDistanceToCenter - other.getRadius());
         }
@@ -216,7 +210,7 @@ public class PolygonZoneEx implements ZoneEx {
             return minDistance;
         }
 
-        if (zone instanceof CompositeZone) {
+        if (zone instanceof CompositeZoneEx) {
             return zone.distanceTo(this);
         }
 

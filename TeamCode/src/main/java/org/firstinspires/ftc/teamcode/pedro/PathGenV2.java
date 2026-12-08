@@ -10,12 +10,12 @@ import com.skeletonarmy.marrow.weaver.PedroPathingConverter;
 import com.skeletonarmy.marrow.weaver.Weaver;
 import com.skeletonarmy.marrow.weaver.WeaverBuilder;
 import com.skeletonarmy.marrow.zones.Point;
-import com.skeletonarmy.marrow.zones.Zone;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.constants.MapSpecs;
 import org.firstinspires.ftc.teamcode.constants.RobotSpecs;
+import org.firstinspires.ftc.teamcode.marrowweaverextended.ZoneEx;
 import org.firstinspires.ftc.teamcode.sensors.GoBildaOdometry;
 import org.firstinspires.ftc.teamcode.utils.TimedTelemetry;
 import org.firstinspires.ftc.teamcode.utils.Timer;
@@ -137,11 +137,11 @@ public class PathGenV2 {
         if (destination!= null && currentState!=State.MOVING_TO_SHOOT) notPathYet.end(PedroPathingConverter.toPoint(destination));
         else if (destination != null) notPathYet.end(PedroPathingConverter.toPoint(destination), HeadingPolicy.LOCKED);
         for (ZoneEx obstacle: MapSpecs.OBSTACLES) notPathYet.addObstacle(obstacle.toZone());
-        for (ZoneEx obstacle: obstacles) notPathYet.addObstacle(obstacle);
-        for (ZoneEx obstacle: PathGenV2.obstacles) notPathYet.addObstacle(obstacle);
+        for (ZoneEx obstacle: obstacles) notPathYet.addObstacle(obstacle.toZone());
+        for (ZoneEx obstacle: PathGenV2.obstacles) notPathYet.addObstacle(obstacle.toZone());
         if (currentState!=State.MOVING_TO_SHOOT) for (Point target: scoreElements) notPathYet.addTarget(target);
 
-        if (autoMode) notPathYet.addObstacle(MapSpecs.OTHER_SIDE);
+        if (autoMode) notPathYet.addObstacle(MapSpecs.OTHER_SIDE.toZone());
 
         PathResult almostPath = notPathYet.build();
         try {

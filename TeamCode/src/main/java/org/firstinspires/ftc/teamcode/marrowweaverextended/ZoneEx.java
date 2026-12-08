@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pedro;
+package org.firstinspires.ftc.teamcode.marrowweaverextended;
 
 import com.skeletonarmy.marrow.zones.Point;
 import com.skeletonarmy.marrow.zones.Zone;
@@ -21,8 +21,6 @@ public interface ZoneEx {
     void moveBy(double deltaX, double deltaY);
 
     void setPosition(double posX, double posY);
-
-    Point[] getCorners();
 
     Zone toZone();
     Point getClosestPoint(Point point);

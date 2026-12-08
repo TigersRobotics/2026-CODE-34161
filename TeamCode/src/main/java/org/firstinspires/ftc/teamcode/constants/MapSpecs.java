@@ -2,11 +2,9 @@ package org.firstinspires.ftc.teamcode.constants;
 
 import com.pedropathing.math.Pose;
 import com.skeletonarmy.marrow.zones.Point;
-import com.skeletonarmy.marrow.zones.PolygonZone;
-import com.skeletonarmy.marrow.zones.Zone;
 
-import org.firstinspires.ftc.teamcode.pedro.PolygonZoneEx;
-import org.firstinspires.ftc.teamcode.pedro.ZoneEx;
+import org.firstinspires.ftc.teamcode.marrowweaverextended.PolygonZoneEx;
+import org.firstinspires.ftc.teamcode.marrowweaverextended.ZoneEx;
 
 public class MapSpecs {
     /// this is a class containing constants of the map, such as the hive entrance/april tag offset,
