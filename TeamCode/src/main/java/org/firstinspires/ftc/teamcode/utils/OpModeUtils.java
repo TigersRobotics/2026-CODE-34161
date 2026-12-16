@@ -14,4 +14,7 @@ public class OpModeUtils {
     public static void updateSome(){
         for (Runnable runnable: OpModeMethods.NO_PARAM_UPDATE) runnable.run();
     }
+    public static void startAll() {
+        for (Runnable runnable : OpModeMethods.NO_PARAM_START) runnable.run();
+    }
 }

@@ -10,7 +10,6 @@ public class FlywheelTesting extends OpMode {
     DcMotor flywheelA;
     DcMotor flywheelB;
 
-
     @Override
     public void init() {
         flywheelA = hardwareMap.get(DcMotor.class, "0");

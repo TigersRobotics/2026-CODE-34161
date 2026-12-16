@@ -1,0 +1,125 @@
+package org.firstinspires.ftc.teamcode.sensors;
+
+import androidx.core.math.MathUtils;
+
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.hardware.DistanceSensor;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
+import com.skeletonarmy.marrow.zones.Point;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.teamcode.constants.RobotSpecs;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class Lidar {
+    private static final int MAX_LIST_SIZE = 100;
+    private static final double STEP_SIZE = Math.PI/64;
+    private static final double STEP_DELAY_MS = STEP_SIZE/(RobotSpecs.LIDAR_SERVO_SPEED/1000);
+    private static Thread lidarThread;
+
+    private static Servo sweepServo;
+    private static double servoPos = Math.toRadians(90);
+    private static volatile boolean running = false;
+
+    private static DistanceSensor lowerSensor;
+    public static volatile List<Point> lowerDetections = new CopyOnWriteArrayList<>();
+    public static volatile List<Point> upperDetections = new CopyOnWriteArrayList<>();
+    private static boolean actuallyInitialized = false;
+
+
+    public static void init(HardwareMap hardwareMap) {
+        init(hardwareMap, true);
+    }
+    public static void init(HardwareMap hardwareMap, boolean actuallyInitialize) {
+        actuallyInitialized = actuallyInitialize;
+        running = false;
+        servoPos = Math.PI/2;
+        lowerDetections.clear();
+        upperDetections.clear();
+
+        if(actuallyInitialize) {
+
+            sweepServo = hardwareMap.get(Servo.class, "sweeper");
+            lidarThread = new Thread(Lidar::lidarThreadMethod);
+            lowerSensor = hardwareMap.get(DistanceSensor.class, "lowerSensor");
+        }
+    }
+
+    public static void start() {
+        if(actuallyInitialized && !running) {
+            running = true;
+            lidarThread.start();
+        }
+    }
+
+    private static void lidarThreadMethod() {
+        ElapsedTime timer = new ElapsedTime();
+        double minPos = RobotSpecs.LIDAR_SERVO_MIN;
+        double maxPos = RobotSpecs.LIDAR_SERVO_MAX;
+        double fullTravelRad = maxPos - minPos;
+        int servoRotationDirection = 1;
+        sweepServo.setPosition((servoPos - minPos)/fullTravelRad);
+
+        while(running && !Thread.currentThread().isInterrupted()) {
+            if(timer.milliseconds() >= STEP_DELAY_MS) {
+                double latestLowerDist = lowerSensor.getDistance(DistanceUnit.INCH);
+
+                ///Check if the thing is actually in a valid position
+                if(latestLowerDist < 38) {
+                    Pose2D pose = OdometryV2.getPose();
+                    double x = pose.getX(DistanceUnit.INCH);
+                    double y = pose.getY(DistanceUnit.INCH);
+                    double heading = pose.getHeading(AngleUnit.RADIANS);
+
+                    double trueHeading = heading + servoPos - Math.PI/2;
+                    double newX = x + latestLowerDist*Math.cos(trueHeading);
+                    double newY = y + latestLowerDist*Math.sin(trueHeading);
+
+                    lowerDetections.add(new Point(newX, newY));
+                }
+                if(lowerDetections.size() > MAX_LIST_SIZE) {
+                    lowerDetections.remove(0);
+                }
+
+                servoPos += Math.PI/64 * servoRotationDirection;
+                if(servoPos >= maxPos) {
+                    servoPos = maxPos;
+                    servoRotationDirection = -1;
+                } else if (servoPos <= minPos) {
+                    servoPos = minPos;
+                    servoRotationDirection = 1;
+                }
+                sweepServo.setPosition((servoPos - minPos) /fullTravelRad);
+                timer.reset();
+
+            }
+        }
+    }
+
+    public static void stop() {
+        actuallyInitialized = false;
+        running = false;
+
+        if(lidarThread != null) {
+            lidarThread.interrupt();
+            try {
+                lidarThread.join(100);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+            lidarThread = null;
+        }
+        sweepServo = null;
+        lowerSensor = null;
+        lowerDetections.clear();
+        upperDetections.clear();
+    }
+
+}
