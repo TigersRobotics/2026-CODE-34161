@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode.sensors;
 
-import androidx.core.math.MathUtils;
-
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -14,11 +11,11 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.constants.RobotSpecs;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Lidar {
+    
     private static final int MAX_LIST_SIZE = 100;
     private static final double STEP_SIZE = Math.PI/64;
     private static final double STEP_DELAY_MS = STEP_SIZE/(RobotSpecs.LIDAR_SERVO_SPEED/1000);
