@@ -17,7 +17,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Lidar {
     
-    private static final int MAX_LIST_SIZE = 100;
+    private static final int MAX_LIST_SIZE = 250;
     private static final double STEP_SIZE = Math.PI/64;
     private static final double STEP_DELAY_MS = STEP_SIZE/(RobotSpecs.LIDAR_SERVO_SPEED/1000);
     private static Thread lidarThread;
@@ -81,6 +81,8 @@ public class Lidar {
                     double newY = y + latestLowerDist*Math.sin(trueHeading);
 
                     lowerDetections.add(new Point(newX, newY));
+                } else {
+                    lowerDetections.add(new Point(1000, 1000));
                 }
                 if(lowerDetections.size() > MAX_LIST_SIZE) {
                     lowerDetections.remove(0);

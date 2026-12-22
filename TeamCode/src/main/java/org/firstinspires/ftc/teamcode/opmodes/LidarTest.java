@@ -1,13 +1,24 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.skeletonarmy.marrow.zones.Point;
 import com.skeletonarmy.marrow.zones.Zone;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.function.Consumer;
+import org.firstinspires.ftc.robotcore.external.function.Continuation;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.stream.CameraStreamServer;
+import org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource;
 import org.firstinspires.ftc.teamcode.constants.MapSpecs;
 import org.firstinspires.ftc.teamcode.marrowweaverextended.ZoneEx;
+import org.firstinspires.ftc.teamcode.sensors.Colour;
 import org.firstinspires.ftc.teamcode.sensors.LaserSensor;
 import org.firstinspires.ftc.teamcode.sensors.Lidar;
 import org.firstinspires.ftc.teamcode.sensors.OdometryV2;
@@ -31,16 +42,23 @@ public class LidarTest extends OpMode {
         Timer.init();
         telemetry.setDisplayFormat(Telemetry.DisplayFormat.MONOSPACE);
         sensor = new LaserSensor(hardwareMap, "lowerSensor");
-    }
 
-    @Override
-    public void start() {
+
+        CameraStreamServer.getInstance().setSource(new CameraStreamSource() {
+            @Override
+            public void getFrameBitmap(Continuation<? extends Consumer<Bitmap>> continuation) {
+                continuation.dispatch(bitmapConsumer -> bitmapConsumer.accept(lidarBitmap()));
+            }
+        });
+
         Lidar.start();
+
+
     }
 
-
     @Override
-    public void loop() {
+    public void init_loop() {
+
         if(gamepad1.circleWasPressed()) drawField(FIELD_LENGTH, FIELD_WIDTH);
         if(gamepad1.triangleWasPressed()) drawField(FIELD_LENGTH*2, FIELD_WIDTH*2);
         if(gamepad1.squareWasPressed()) writePoints();
@@ -49,9 +67,17 @@ public class LidarTest extends OpMode {
         TimedTelemetry.addData("Distance: ", Lidar.getDistance());
         TimedTelemetry.addData("Voltage: ", sensor.getVoltage());
         TimedTelemetry.addData("Max Voltage: ", sensor.getMaxVoltage());
-
         Timer.update();
         TimedTelemetry.update();
+    }
+
+    @Override
+    public void start() {
+    }
+
+
+    @Override
+    public void loop() {
     }
 
     private void writePoints() {
@@ -67,9 +93,6 @@ public class LidarTest extends OpMode {
     public void stop() {
         OdometryV2.stop();
         Lidar.stop();
-
-
-
     }
 
     private void drawField(int length, int width) {
@@ -124,5 +147,25 @@ public class LidarTest extends OpMode {
         }
 
         TimedTelemetry.addLine(thing.toString(), 10000);
+    }
+
+    private Bitmap lidarBitmap() {
+        Bitmap bitmap = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        Paint paint = new Paint();
+
+        List<Point> points = new ArrayList<>(Lidar.lowerDetections);
+        canvas.drawColor(Color.BLACK);
+
+        ///Draw Robot
+        paint.setColor(Color.GREEN);
+        canvas.drawCircle((float) OdometryV2.getX(DistanceUnit.INCH) + 50, (float) OdometryV2.getY(DistanceUnit.INCH) + 50, 4, paint);
+
+        ///Draw Points
+        for(Point point : points) {
+            paint.setColor(Color.RED);
+            canvas.drawCircle((float)point.getX() + 50, (float) point.getY() + 50, 2f, paint);
+        }
+        return bitmap;
     }
 }
