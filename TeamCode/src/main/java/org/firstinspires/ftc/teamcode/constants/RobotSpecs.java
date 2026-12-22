@@ -38,7 +38,8 @@ public class RobotSpecs {
     public static final double SHOT_EFFICIENCY = 0.5;
     public static final double FLYWHEEL_RADIUS_M = 0.009;
     public static final double FLYWHEEL_TICKS_PER_REV = 28;
-    public static final double LIDAR_SERVO_MIN = Math.toRadians(20);
-    public static final double LIDAR_SERVO_MAX = Math.toRadians(70);
-    public static final double LIDAR_SERVO_SPEED = 0.168; ///RAD
+    public static final double LIDAR_SERVO_MIN = Math.toRadians(160);
+    public static final double LIDAR_SERVO_MAX = Math.toRadians(240);
+    public static final double LIDAR_SERVO_SPEED = 8.5; ///RAD/S
+    public static final double LASER_MAX_DIST = 39.3701;
 }

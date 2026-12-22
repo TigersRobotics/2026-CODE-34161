@@ -10,6 +10,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.constants.RobotSpecs;
+import org.firstinspires.ftc.teamcode.utils.TimedTelemetry;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -22,14 +23,14 @@ public class Lidar {
     private static Thread lidarThread;
 
     private static Servo sweepServo;
-    private static double servoPos = Math.toRadians(90);
+    private static double servoPos = Math.toRadians(175);
     private static volatile boolean running = false;
 
-    private static DistanceSensor lowerSensor;
+    private static LaserSensor lowerSensor;
     public static volatile List<Point> lowerDetections = new CopyOnWriteArrayList<>();
     public static volatile List<Point> upperDetections = new CopyOnWriteArrayList<>();
     private static boolean actuallyInitialized = false;
-
+    private static double latestDistance = 1000.0;
 
     public static void init(HardwareMap hardwareMap) {
         init(hardwareMap, true);
@@ -45,7 +46,7 @@ public class Lidar {
 
             sweepServo = hardwareMap.get(Servo.class, "sweeper");
             lidarThread = new Thread(Lidar::lidarThreadMethod);
-            lowerSensor = hardwareMap.get(DistanceSensor.class, "lowerSensor");
+            lowerSensor = new LaserSensor(hardwareMap, "lowerSensor");
         }
     }
 
@@ -66,10 +67,10 @@ public class Lidar {
 
         while(running && !Thread.currentThread().isInterrupted()) {
             if(timer.milliseconds() >= STEP_DELAY_MS) {
-                double latestLowerDist = lowerSensor.getDistance(DistanceUnit.INCH);
-
+                double latestLowerDist = lowerSensor.getDistance();
+                latestDistance = latestLowerDist;
                 ///Check if the thing is actually in a valid position
-                if(latestLowerDist < 38) {
+                if(latestLowerDist < 30) {
                     Pose2D pose = OdometryV2.getPose();
                     double x = pose.getX(DistanceUnit.INCH);
                     double y = pose.getY(DistanceUnit.INCH);
@@ -95,9 +96,15 @@ public class Lidar {
                 }
                 sweepServo.setPosition((servoPos - minPos) /fullTravelRad);
                 timer.reset();
-
             }
         }
+    }
+    public static double getDistance() {
+        return latestDistance;
+    }
+
+    public static LaserSensor laserSensor() {
+        return  lowerSensor;
     }
 
     public static void stop() {
