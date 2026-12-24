@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.sensors;
 
-import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -10,7 +9,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.constants.RobotSpecs;
-import org.firstinspires.ftc.teamcode.utils.TimedTelemetry;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;

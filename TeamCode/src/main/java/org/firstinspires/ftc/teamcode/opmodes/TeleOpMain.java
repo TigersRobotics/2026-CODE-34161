@@ -49,7 +49,6 @@ public class TeleOpMain extends OpMode {
     double posY;
     double heading = 90;
     double intakePower;
-    double angle = 15;
     boolean reverseIntake = false;
 
     double P = TuningConstants.FLYWHEEL_P_VALUE, I = 0  , D = TuningConstants.FLYWHEEL_D_VALUE, F = TuningConstants.FLYWHEEL_F_VALUE;

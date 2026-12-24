@@ -18,7 +18,6 @@ import org.firstinspires.ftc.robotcore.external.stream.CameraStreamServer;
 import org.firstinspires.ftc.robotcore.external.stream.CameraStreamSource;
 import org.firstinspires.ftc.teamcode.constants.MapSpecs;
 import org.firstinspires.ftc.teamcode.marrowweaverextended.ZoneEx;
-import org.firstinspires.ftc.teamcode.sensors.Colour;
 import org.firstinspires.ftc.teamcode.sensors.LaserSensor;
 import org.firstinspires.ftc.teamcode.sensors.Lidar;
 import org.firstinspires.ftc.teamcode.sensors.OdometryV2;
@@ -157,14 +156,16 @@ public class LidarTest extends OpMode {
         List<Point> points = new ArrayList<>(Lidar.lowerDetections);
         canvas.drawColor(Color.BLACK);
 
+        float x = (float) OdometryV2.getX(DistanceUnit.INCH);
+        float y = (float) OdometryV2.getY(DistanceUnit.INCH);
         ///Draw Robot
         paint.setColor(Color.GREEN);
-        canvas.drawCircle((float) OdometryV2.getX(DistanceUnit.INCH) + 50, (float) OdometryV2.getY(DistanceUnit.INCH) + 50, 4, paint);
+        canvas.drawCircle( x + 50, y + 50, 4, paint);
 
         ///Draw Points
         for(Point point : points) {
             paint.setColor(Color.RED);
-            canvas.drawCircle((float)point.getX() + 50, (float) point.getY() + 50, 2f, paint);
+            canvas.drawLine((float)point.getX() + 50, (float) point.getY() + 50, x, y, paint);
         }
         return bitmap;
     }
